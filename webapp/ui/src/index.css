@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@font-face {
+    font-family: Outfit;
+    src: url("./assets/fonts/Outfit-Variable-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: Outfit, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+    --color-caution: var(--caution);
+    --color-caution-foreground: var(--caution-foreground);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Brand (same values as the old app, webapp/css/app.css). Blue = live, amber = safety only. */
+:root {
+    --background: #ECEDEE;
+    --foreground: #0C0306;
+    --card: #F8F8F8;
+    --card-foreground: #0C0306;
+    --popover: #F8F8F8;
+    --popover-foreground: #0C0306;
+    --primary: #0252B4;
+    --primary-foreground: #F8F8F8;
+    --secondary: #F1F1F1;
+    --secondary-foreground: #0C0306;
+    --muted: #E0E0E0;
+    --muted-foreground: #5C5A5B;
+    --accent: #E0E0E0;
+    --accent-foreground: #0C0306;
+    --destructive: oklch(0.577 0.245 27.325);
+    --caution: #F8AD2B;
+    --caution-foreground: #0C0306;
+    --border: #D0D0D0;
+    --input: #D0D0D0;
+    --ring: #0252B4;
+    --chart-1: #0252B4;
+    --chart-2: #5C5A5B;
+    --chart-3: #B8B8B8;
+    --chart-4: #4D8FE6;
+    --chart-5: #0C0306;
+    --radius: 0.625rem;
+    --sidebar: #F8F8F8;
+    --sidebar-foreground: #0C0306;
+    --sidebar-primary: #0252B4;
+    --sidebar-primary-foreground: #F8F8F8;
+    --sidebar-accent: #E0E0E0;
+    --sidebar-accent-foreground: #0C0306;
+    --sidebar-border: #D0D0D0;
+    --sidebar-ring: #0252B4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark; /* the browser's own parts (a select's option list, scrollbars) go dark too */
+    --background: #0C0A0B;
+    --foreground: #F0F0F0;
+    --card: #161415;
+    --card-foreground: #F0F0F0;
+    --popover: #161415;
+    --popover-foreground: #F0F0F0;
+    --primary: #4D8FE6;
+    --primary-foreground: #0C0306;
+    --secondary: #1E1B1C;
+    --secondary-foreground: #F0F0F0;
+    --muted: #1E1B1C;
+    --muted-foreground: #A3A0A1;
+    --accent: #2C292A;
+    --accent-foreground: #F0F0F0;
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: #2C292A;
+    --input: #2C292A;
+    --ring: #4D8FE6;
+    --chart-1: #4D8FE6;
+    --chart-2: #A3A0A1;
+    --chart-3: #5C5A5B;
+    --chart-4: #0252B4;
+    --chart-5: #F0F0F0;
+    --sidebar: #161415;
+    --sidebar-foreground: #F0F0F0;
+    --sidebar-primary: #4D8FE6;
+    --sidebar-primary-foreground: #0C0306;
+    --sidebar-accent: #2C292A;
+    --sidebar-accent-foreground: #F0F0F0;
+    --sidebar-border: #2C292A;
+    --sidebar-ring: #4D8FE6;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+  /* Chrome on Windows draws a select's option list from the options' own colours, not the see-through glass */
+  option {
+    @apply bg-popover text-popover-foreground;
+    }
+}
+/* The landing page's glass, for every page: frosted white over the backdrop's glows, a hairline border. */
+@utility glass {
+    border-width: 1px;
+    border-color: rgb(0 0 0 / 0.1);
+    background-color: rgb(255 255 255 / 0.45);
+    backdrop-filter: blur(24px);
+    @variant dark {
+        border-color: rgb(255 255 255 / 0.1);
+        background-color: rgb(255 255 255 / 0.04);
+    }
+}
+/* what a glass surface does under the pointer: brighter, and its edge turns the live blue */
+@utility glass-hover {
+    transition: border-color 300ms, background-color 300ms;
+    &:hover { border-color: color-mix(in srgb, var(--primary) 60%, transparent); background-color: rgb(255 255 255 / 0.6); }
+    @variant dark { &:hover { background-color: rgb(255 255 255 / 0.07); } }
+}
+
+@theme {
+    --animate-drift: drift 28s ease-in-out infinite alternate;
+    --animate-breathe: breathe 2.4s ease-out infinite;
+    --animate-draw: draw 450ms ease-out both;
+    @keyframes drift {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(6%, 4%, 0) scale(1.08); }
+    }
+    /* a ring that leaves a live dot and fades, like a pulse on a monitor */
+    @keyframes breathe {
+        0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+        100% { box-shadow: 0 0 0 10px transparent; }
+    }
+    @keyframes draw {
+        from { stroke-dashoffset: 24; }
+        to { stroke-dashoffset: 0; }
+    }
+}
+
+/* lib/dots.ts draws the pointer as a dot; text fields keep their own caret pointer */
+html.dot-cursor, html.dot-cursor * { cursor: none !important; }
+html.dot-cursor :is(input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]) { cursor: auto !important; }

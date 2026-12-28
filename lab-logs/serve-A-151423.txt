@@ -1,0 +1,189 @@
+Web app: http://localhost:8765  (Python backend on COM6; Ctrl+C to stop)
+127.0.0.1 - - [30/Nov/2026 15:16:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:16:26] "GET /assets/index-BsirGTU8.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:16:26] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:16:27] "GET /assets/index-BEjsxxnn.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:16:27] "GET /assets/watson-arm-still-DksAPNTj.svg HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:16:27] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:16:27] "GET /favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:16:30] "GET / HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49164)
+Traceback (most recent call last):
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 137, in do_POST
+    backend.handle(cmd, args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 149, in handle
+    method(*args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 171, in cmd_connect
+    self.arm = self.open_arm(self._on_line)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 194, in <lambda>
+    else (lambda on_line: Arm.open(port, limits=settings.LIMITS, on_line=on_line)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\labvolt5250\arm.py", line 68, in open
+    import serial  # imported here so the package can be tested without pyserial
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'serial'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60795)
+Traceback (most recent call last):
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 137, in do_POST
+    backend.handle(cmd, args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 149, in handle
+    method(*args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 171, in cmd_connect
+    self.arm = self.open_arm(self._on_line)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 194, in <lambda>
+    else (lambda on_line: Arm.open(port, limits=settings.LIMITS, on_line=on_line)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\labvolt5250\arm.py", line 68, in open
+    import serial  # imported here so the package can be tested without pyserial
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'serial'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 58297)
+Traceback (most recent call last):
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 137, in do_POST
+    backend.handle(cmd, args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 149, in handle
+    method(*args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 171, in cmd_connect
+    self.arm = self.open_arm(self._on_line)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 194, in <lambda>
+    else (lambda on_line: Arm.open(port, limits=settings.LIMITS, on_line=on_line)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\labvolt5250\arm.py", line 68, in open
+    import serial  # imported here so the package can be tested without pyserial
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'serial'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61068)
+Traceback (most recent call last):
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 137, in do_POST
+    backend.handle(cmd, args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 149, in handle
+    method(*args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 171, in cmd_connect
+    self.arm = self.open_arm(self._on_line)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 194, in <lambda>
+    else (lambda on_line: Arm.open(port, limits=settings.LIMITS, on_line=on_line)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\labvolt5250\arm.py", line 68, in open
+    import serial  # imported here so the package can be tested without pyserial
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'serial'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61620)
+Traceback (most recent call last):
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 137, in do_POST
+    backend.handle(cmd, args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 149, in handle
+    method(*args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 171, in cmd_connect
+    self.arm = self.open_arm(self._on_line)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 194, in <lambda>
+    else (lambda on_line: Arm.open(port, limits=settings.LIMITS, on_line=on_line)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\labvolt5250\arm.py", line 68, in open
+    import serial  # imported here so the package can be tested without pyserial
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'serial'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60261)
+Traceback (most recent call last):
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 137, in do_POST
+    backend.handle(cmd, args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 149, in handle
+    method(*args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 171, in cmd_connect
+    self.arm = self.open_arm(self._on_line)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 194, in <lambda>
+    else (lambda on_line: Arm.open(port, limits=settings.LIMITS, on_line=on_line)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\labvolt5250\arm.py", line 68, in open
+    import serial  # imported here so the package can be tested without pyserial
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'serial'
+----------------------------------------

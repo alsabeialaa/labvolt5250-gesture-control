@@ -1,0 +1,8 @@
+{
+  "outcome": "good",
+  "task": "Demo: follow a moving hand (pretend arm, simulated cameras)",
+  "tags": [],
+  "notes": "A sample for people trying the website. 60 s cut from session 20261127-110504 at 60 s (tools/make_demo_session.py); no real hand or arm.",
+  "labeller": "demo",
+  "labelled_at": "2026-11-27T11:22:20"
+}

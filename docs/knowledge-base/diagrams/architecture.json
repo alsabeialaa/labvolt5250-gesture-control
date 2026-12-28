@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Gesture-controlled 5250 arm: module architecture",
+    "output": "docs/knowledge-base/diagrams/architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "operator",
+      "type": "external",
+      "label": "Operator",
+      "sublabel": "hand in view",
+      "pos": [
+        40,
+        180
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    {
+      "id": "webcam",
+      "type": "external",
+      "label": "USB webcam",
+      "sublabel": "index 0-3 probed",
+      "pos": [
+        260,
+        180
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "mainloop",
+      "type": "frontend",
+      "label": "Camera loop",
+      "sublabel": "main thread + UI",
+      "pos": [
+        480,
+        180
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "tracker",
+      "type": "backend",
+      "label": "VisionTracker",
+      "sublabel": "MediaPipe Hands",
+      "pos": [
+        480,
+        40
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "data_queue",
+      "sublabel": "Queue(maxsize=1)",
+      "pos": [
+        740,
+        180
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "robot_worker",
+      "sublabel": "daemon thread",
+      "pos": [
+        960,
+        180
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "brain",
+      "type": "backend",
+      "label": "KinematicsBrain",
+      "sublabel": "px to mm, 2-link IK",
+      "pos": [
+        960,
+        40
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "driver",
+      "type": "backend",
+      "label": "RobotArm",
+      "sublabel": "pyserial driver",
+      "pos": [
+        960,
+        340
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "racu",
+      "type": "external",
+      "label": "RACU",
+      "sublabel": "Lab-Volt controller",
+      "pos": [
+        960,
+        500
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "tag": "PID servo loops"
+    },
+    {
+      "id": "arm",
+      "type": "external",
+      "label": "5250 arm",
+      "sublabel": "5 joints + gripper",
+      "pos": [
+        700,
+        500
+      ],
+      "size": [
+        130,
+        60
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Python process on the PC",
+      "wraps": [
+        "tracker",
+        "mainloop",
+        "queue",
+        "worker",
+        "brain",
+        "driver"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "op-cam",
+      "from": "operator",
+      "to": "webcam",
+      "label": "hand pose"
+    },
+    {
+      "id": "cam-main",
+      "from": "webcam",
+      "to": "mainloop",
+      "label": "BGR frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "main-tracker",
+      "from": "mainloop",
+      "to": "tracker",
+      "label": "hands.process"
+    },
+    {
+      "id": "main-queue",
+      "from": "mainloop",
+      "to": "queue",
+      "label": "put newest",
+      "variant": "emphasis"
+    },
+    {
+      "id": "queue-worker",
+      "from": "queue",
+      "to": "worker",
+      "label": "get",
+      "variant": "emphasis"
+    },
+    {
+      "id": "worker-brain",
+      "from": "worker",
+      "to": "brain",
+      "label": "px to mm, IK"
+    },
+    {
+      "id": "worker-driver",
+      "from": "worker",
+      "to": "driver",
+      "label": "go_to_position",
+      "variant": "emphasis"
+    },
+    {
+      "id": "main-driver",
+      "from": "mainloop",
+      "to": "driver",
+      "label": "connect, hardhome, shutdown",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "driver-racu",
+      "from": "driver",
+      "to": "racu",
+      "label": "RS-232 9600 8N1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "racu-arm",
+      "from": "racu",
+      "to": "arm",
+      "label": "motor drive"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Main path",
+      "items": [
+        "Camera loop runs MediaPipe each frame and puts only the newest hand tuple on a size-1 queue",
+        "The worker thread does px-to-mm, IK and the serial run command"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety gaps (Phase 4)",
+      "items": [
+        "No joint-limit clamping between IK and the run command",
+        "Main and worker threads share the serial port without a lock",
+        "Software releases the e-stop on every start-up"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Hardware facts",
+      "items": [
+        "Protocol and unit maps come from the OSRI CIT2017 paper",
+        "The Lab-Volt user guide gives no joint ranges"
+      ]
+    }
+  ]
+}

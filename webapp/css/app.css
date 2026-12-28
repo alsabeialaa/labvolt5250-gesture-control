@@ -1,0 +1,311 @@
+/* Visual identity: docs/brand.md. Colours are sampled from the arm illustration.
+   Blue (signal) = live or measured. Amber (caution) = safety only. Everything else neutral.
+   Light by default, like an industrial HMI (ISA-101: grey surface, colour only for what needs attention). */
+/* Outfit, the typeface of openarm.dev, bundled so the offline lab laptop shows it too.
+   SIL Open Font Licence 1.1: vendor/fonts/OFL.txt. Latin subset, variable weight 300-800. */
+@font-face {
+  font-family: Outfit;
+  src: url("../vendor/fonts/Outfit-Variable-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+:root {
+  --ink: #0C0306; --white: #F8F8F8; --arm-grey: #E0E0E0; --shadow: #D0D0D0; --metal: #B8B8B8;
+  --signal: #0252B4; --caution: #F8AD2B;
+  --bg: #ECEDEE; --panel: var(--white); --line: var(--shadow); --fg: var(--ink); --muted: #5C5A5B;
+  --btn: #F1F1F1; --caution-text: #8A5A00; --focus: var(--signal);
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --sans: Outfit, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1); --t: 220ms;
+}
+@media (prefers-color-scheme: dark) {
+  .seg input:checked + span { background: #0252B4; } /* white on the lighter dark-mode blue was 3.3:1 */
+  :root {
+    --bg: #0C0A0B; --panel: #161415; --line: #2C292A; --fg: #F0F0F0; --muted: #A3A0A1;
+    --btn: #1E1B1C; --signal: #4D8FE6; --caution-text: var(--caution);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column;
+  background: var(--bg); color: var(--fg);
+  font: 14px/1.45 var(--sans);
+}
+h1, h2, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+h1 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+h2, dt, figcaption, legend, thead th, .label, label[for] {
+  font: 600 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+}
+.sub { font: 400 12.5px var(--sans); color: var(--muted); text-transform: none; letter-spacing: 0; }
+.help, .hint { color: var(--muted); font-size: 13px; }
+.hint:empty, .notice:empty { display: none; }
+.tag { border: 1px dashed var(--muted); border-radius: 2px; padding: 0 5px; font: 12px var(--mono); color: var(--muted); }
+
+button, input, label { font: inherit; color: inherit; }
+button {
+  min-height: 30px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 3px;
+  background: var(--btn); cursor: pointer;
+  transition: border-color var(--t) var(--ease), background var(--t) var(--ease), color var(--t) var(--ease),
+    box-shadow var(--t) var(--ease), transform 120ms var(--ease);
+}
+/* Buttons, after openarm.dev: a dark-to-glow gradient layer, here in Lab-Volt blue.
+   Hover: the "Get Started" card treatment, dark at the top and a bright blue glow rising from the
+   bottom edge, with fine grain and a light top line. The layer fades in, since gradients cannot. */
+button { position: relative; isolation: isolate; overflow: hidden; }
+button::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
+  transition: opacity 300ms var(--ease);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #050b18 0%, #0a2550 42%, #0b4ea8 74%, #3f8ff0 92%, #9fd0ff 100%);
+}
+button:hover:not(:disabled) {
+  color: #fff; border-color: rgba(159, 208, 255, .7);
+  box-shadow: inset 0 1px 0 rgba(159, 208, 255, .65), 0 8px 22px -10px rgba(2, 82, 180, .8);
+}
+button:hover:not(:disabled)::after { opacity: 1; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .6; cursor: not-allowed; }
+/* Primary at rest: the openarm "Purchase" gradient (114deg, near-black to a glowing far corner), in our blue. */
+button.primary {
+  color: #fff; font-weight: 600; border-color: rgba(255, 255, 255, .4);
+  background: linear-gradient(114deg, #02060f, rgba(2, 62, 140, .92) 60%, rgba(77, 160, 255, .95));
+}
+button[data-on="true"] { border-color: var(--signal); color: var(--signal); }
+button[data-on="true"]::before { content: "● " / ""; } /* empty alt text: screen readers skip the dot */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.stop:focus-visible, .banner button:focus-visible { outline-color: var(--fg); } /* safety controls never take the blue */
+
+/* --- header ------------------------------------------------------------------------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 8px 12px 0; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark {
+  font: 600 12px var(--mono); letter-spacing: .12em; padding: 3px 6px;
+  background: var(--fg); color: var(--bg); border-radius: 2px;
+}
+.badge {
+  display: flex; align-items: center; gap: 7px; padding: 4px 10px;
+  border: 1px solid var(--line); border-radius: 99px; font: 600 12px var(--mono);
+}
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--metal); transition: background var(--t); }
+.badge[data-state="ready"]::before { background: var(--signal); }
+.badge[data-state="following"]::before, .badge[data-state="busy"]::before { background: var(--signal); animation: pulse 1.2s var(--ease) infinite; }
+.badge[data-state="holding"]::before, .badge[data-state="estop_latched"]::before { background: var(--caution); }
+.badge[data-state="estop_latched"] { border-color: var(--caution); }
+.notice { flex: 1 1 120px; min-width: 0; color: var(--caution-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* STOP is the CAUTION plate from the arm: amber with an ink strip. */
+.stop {
+  min-width: 150px; min-height: 46px; padding: 0 18px 6px;
+  background: var(--caution); color: var(--ink); border: 0; border-radius: 3px;
+  box-shadow: inset 0 -7px 0 var(--ink);
+  font: 800 21px var(--sans); letter-spacing: .16em;
+}
+/* Safety controls never turn blue: STOP stays the amber plate on hover. */
+.stop::after, .banner button::after { display: none; }
+.stop:hover:not(:disabled) { background: var(--caution); color: var(--ink); box-shadow: inset 0 -7px 0 var(--ink), 0 0 0 3px color-mix(in srgb, var(--caution) 45%, transparent); }
+
+/* Bring-up rail: the lab checklist as a route. Blue = done, pulsing ring = do this next. */
+.rail-wrap { flex-basis: 100%; overflow-x: auto; }
+.rail { display: flex; list-style: none; padding: 2px 0 10px; }
+.rail li {
+  flex: 1 1 0; min-width: 120px; position: relative;
+  padding: 18px 8px 0 0; font-size: 13px; color: var(--muted); transition: color var(--t);
+}
+.rail li::before { /* track */
+  content: ""; position: absolute; left: 14px; right: 0; top: 6px; height: 2px; background: var(--line);
+  transition: background var(--t);
+}
+.rail li::after { /* node */
+  content: ""; position: absolute; left: 0; top: 0;
+  width: 14px; height: 14px; border-radius: 50%; background: var(--panel); border: 2px solid var(--line);
+  transition: background var(--t), border-color var(--t);
+}
+.rail li:last-child::before { display: none; }
+.rail li[data-ok="true"] { color: var(--fg); }
+.rail li[data-ok="true"]::after { background: var(--signal); border-color: var(--signal); }
+.rail li[data-ok="true"]::before { background: var(--signal); }
+.rail li[data-next="true"] { color: var(--fg); font-weight: 600; }
+.rail li[data-next="true"]::after { border-color: var(--signal); animation: ring 1.6s var(--ease) infinite; }
+.rail .n { font: 600 12px var(--mono); color: var(--muted); margin-right: 5px; }
+
+.banner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 9px 12px 14px; background: var(--caution); color: var(--ink); font-size: 14px; box-shadow: inset 0 -5px 0 var(--ink); }
+.banner button { background: var(--ink); color: var(--white); border-color: var(--ink); font-weight: 600; }
+.banner button:hover:not(:disabled) { background: var(--ink); color: var(--caution); border-color: var(--ink); box-shadow: 0 0 0 3px rgba(12,3,6,.25); }
+.confirm {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 9px 12px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 14px;
+  animation: drop var(--t) var(--ease);
+}
+.confirm p { flex: 1 1 300px; }
+.confirm p::before { content: "CONFIRM"; font: 600 12px var(--mono); letter-spacing: .1em; color: var(--ink); background: var(--caution); padding: 2px 6px; border-radius: 2px; margin-right: 8px; }
+
+/* --- layout ---------------------------------------------------------------------------- */
+main {
+  flex: 1; min-height: 0; display: grid; gap: 10px; padding: 10px;
+  grid-template-columns: minmax(310px, 22%) minmax(0, 1fr) 290px; /* extra width also reaches the controls */
+}
+.col { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; }
+.col > :not(.logbox):not(.scenes) { flex-shrink: 0; } /* panels keep their height; the column scrolls instead of squashing them */
+section, figure {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 9px 11px;
+}
+section { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.label, label[for] { min-width: 54px; color: var(--muted); }
+input[type="range"] { width: 130px; accent-color: var(--signal); }
+input[type="checkbox"] { accent-color: var(--signal); }
+output { font: 13px var(--mono); }
+.progress { color: var(--signal); font: 12px var(--mono); }
+
+/* segmented camera-mode switch */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; padding: 2px; gap: 2px; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 3px 14px; border-radius: 2px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: background var(--t), color var(--t); }
+.seg input:checked + span { background: var(--signal); color: #fff; }
+.seg label:hover input:not(:checked):not(:disabled) + span { color: var(--signal); }
+.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+.seg input:disabled + span { opacity: .5; }
+
+.maker { margin-left: auto; height: 26px; width: auto; }
+@media (prefers-color-scheme: dark) { .maker { filter: brightness(1.6) saturate(.9); } }
+
+.foot {
+  display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: space-between;
+  padding: 7px 12px; border-top: 1px solid var(--line); background: var(--panel);
+  font: 12px var(--mono); color: var(--muted);
+}
+.foot span:first-child { color: var(--fg); font-weight: 600; }
+
+/* --- the stage: the illustration shows what the arm is doing ------------------------- */
+.stage {
+  flex-direction: row; align-items: stretch; gap: 12px; padding: 12px; color: var(--white);
+  background:
+    radial-gradient(120px 90px at 70px 85%, var(--glow, transparent), transparent 70%),
+    linear-gradient(rgba(248,248,248,.045) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(248,248,248,.045) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--ink);
+  border-color: var(--ink); transition: box-shadow var(--t);
+}
+.poses { position: relative; flex: none; width: 140px; aspect-ratio: 480 / 1007; overflow: hidden; } /* the frame holds every pose, so nothing is cut */
+.poses img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  opacity: 0; transform: translateY(4px) scale(.985);
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease), filter var(--t);
+}
+.poses img[data-on="true"] { opacity: 1; transform: none; }
+/* Hover the arm: the stills give way to the hand-drawn motion loop (tools/make_motion.py). */
+.poses { cursor: pointer; }
+.poses .motion { opacity: 0; transform: none; transition: opacity 180ms var(--ease); }
+.poses.playing img[data-pose] { opacity: 0; }
+.poses.playing .motion { opacity: 1; }
+.stage { position: sticky; top: 0; z-index: 2; overflow: hidden; }
+.controls > section:last-child { position: sticky; bottom: 0; z-index: 2; } /* Start/Stop following always in view */
+.scan {
+  position: absolute; left: 0; right: 0; height: 30%; top: 0; transform: translateY(-100%); opacity: 0; pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, #4D8FE6 35%, transparent), transparent);
+}
+.readout { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
+.readout dt { color: #8F8C8D; }
+.readout dd { font: 600 14px var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#stage-caption { font: 600 15px var(--sans); transition: color var(--t); }
+
+.stage[data-mood="off"] .poses img[data-pose] { filter: grayscale(1) brightness(.55); }
+.stage[data-mood="live"] { --glow: color-mix(in srgb, #4D8FE6 40%, transparent); }
+.stage[data-mood="live"] #stage-caption { color: #7FB0F0; }
+.stage[data-mood="busy"] .scan { opacity: 1; animation: scan 1.6s linear infinite; }
+.stage[data-mood="hold"] { --glow: color-mix(in srgb, var(--caution) 30%, transparent); }
+.stage[data-mood="hold"] #stage-caption, .stage[data-mood="estop"] #stage-caption { color: var(--caution); }
+.stage[data-mood="estop"] { box-shadow: 0 0 0 2px var(--caution); }
+
+/* --- middle column ------------------------------------------------------------------- */
+.stats dl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px 12px; align-self: stretch; }
+dt { color: var(--muted); }
+.stats dd { font: 600 20px/1.2 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats dd small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+.stats .det { font-size: 13px; white-space: normal; }
+.track { font-weight: 600; }
+.track[data-ok="true"] { color: var(--signal); }
+.track[data-ok="false"] { color: var(--caution-text); }
+.track[data-ok="idle"] { color: var(--muted); font-weight: 400; }
+.cams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+figcaption { margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+canvas { display: block; }
+figure canvas { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 2px; }
+#single-note { padding: 8px; }
+.scenes { flex: 1; display: grid; /* no min-height: 0, so short screens scroll the column instead of clipping the captions */ grid-template-columns: 1fr 1fr; gap: 10px; }
+.scenes section { min-height: 0; }
+.scene { align-self: stretch; flex: 1; min-height: 140px; position: relative; color: var(--muted); }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+
+/* --- right column ------------------------------------------------------------------- */
+table { border-collapse: collapse; align-self: stretch; font: 13px var(--mono); font-variant-numeric: tabular-nums; }
+th, td { padding: 4px; text-align: right; border-bottom: 1px solid var(--line); font-weight: 400; }
+th:first-child { text-align: left; font-family: var(--sans); }
+td:last-child { font-weight: 600; }
+thead th { color: var(--muted); }
+.tests { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.tests dd { color: var(--muted); font-style: italic; }
+.logbox { flex: 1; min-height: 90px; }
+.logwrap { align-self: stretch; flex: 1; min-height: 0; overflow: auto; }
+#log { list-style: none; font: 12px/1.5 var(--mono); }
+#log:empty::before { content: "Events appear here, newest first."; color: var(--muted); }
+#log li { padding: 1px 0; animation: drop var(--t) var(--ease); }
+#log li[data-level="warn"], #log li[data-level="error"] { color: var(--caution-text); font-weight: 600; }
+
+/* --- simulator drawer: dashed so it never looks like part of the real system -------- */
+.sim {
+  position: fixed; right: 10px; bottom: 10px; z-index: 20; width: 300px;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
+  padding: 10px; background: var(--panel); border: 2px dashed var(--muted); border-radius: 4px;
+  animation: rise var(--t) var(--ease);
+}
+
+/* the pointer's dot trail (js/dots.js): above everything, never catches clicks */
+.trail { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
+
+/* --- motion ---------------------------------------------------------------------------- */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 55%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(334%); } } /* 334% of its 30% height crosses the panel */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .stage[data-mood="busy"] .scan { transform: translateY(117%); } /* still visible, not moving */
+}
+
+/* --- narrow windows: panels stack and the page scrolls ---------------------------------- */
+@media (max-width: 1100px) {
+  html, body { height: auto; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .stage, .controls > section:last-child { position: relative; } /* one scrolling page: nothing pinned inside it */
+  .col { overflow: visible; }
+  .stats dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scene { flex: none; height: 300px; }
+  .logbox { max-height: 240px; }
+}
+/* short laptop screens: a smaller drawing keeps the controls (and Start following) in view */
+@media (min-width: 1101px) and (max-height: 950px) {
+  .poses { width: 100px; }
+  .stage { padding: 10px; }
+}
+@media (max-width: 620px) {
+  .cams, .scenes { grid-template-columns: minmax(0, 1fr); }
+  .stats dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* phones: the header scrolls away; STOP stays on screen, pinned to the bottom within thumb reach */
+  .top { position: static; }
+  .brand { flex-wrap: wrap; } h1 { white-space: normal; }
+  .stop { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; min-width: 0; margin: 0; }
+  body { padding-bottom: 72px; }
+  .sim { bottom: 72px; }
+}

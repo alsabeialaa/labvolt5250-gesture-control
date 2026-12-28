@@ -1,0 +1,31 @@
+{
+  "camera": "laptop",
+  "opencv_index": 0,
+  "calibrated": "2026-11-24T15:08",
+  "views": 20,
+  "board": "7 x 5 ChArUco, DICT_5X5_100 (vision3d.BOARD)",
+  "picture_size_px": [
+    640,
+    480
+  ],
+  "focal_length_px": {
+    "fx": 495.05,
+    "fy": 493.42
+  },
+  "principal_point_px": {
+    "cx": 310.42,
+    "cy": 259.16
+  },
+  "field_of_view_deg": {
+    "horizontal": 65.8,
+    "vertical": 51.9
+  },
+  "distortion": {
+    "k1": -0.02878,
+    "k2": 0.26824,
+    "p1": 0.00896,
+    "p2": -0.00898,
+    "k3": -0.63013
+  },
+  "reprojection_error_px": 0.49
+}

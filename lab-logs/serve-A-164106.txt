@@ -1,0 +1,20 @@
+Web app: http://localhost:8765  (Python backend on COM6; Ctrl+C to stop)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796049758.335145   32864 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796049758.405207   32864 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796049763.710103   30132 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796049763.755991   30132 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796049768.175428   16896 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+127.0.0.1 - - [30/Nov/2026 16:43:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:08] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:08] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:08] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:08] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:09] "GET /favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:50:12] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:50:12] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:50:12] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:50:12] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:50:13] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:50:13] "GET /favicon.svg HTTP/1.1" 200 -

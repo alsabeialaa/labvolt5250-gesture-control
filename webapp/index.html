@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>5250 Gesture Control</title>
+<link rel="preload" as="image" href="img/arm-upright-closed.webp">
+<link rel="preload" as="font" type="font/woff2" href="vendor/fonts/Outfit-Variable-latin.woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">5250</span>
+    <h1>Gesture control <span class="sub">Lab-Volt Servo Robot</span></h1>
+    <span id="sim-tag" class="tag" hidden>simulated data</span>
+  </div>
+  <p id="arm-state" class="badge" role="status" aria-live="polite" data-state="disconnected">Arm state: Disconnected</p>
+  <button id="connect" type="button">Connect to the RACU</button>
+  <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  <button id="sim-toggle" type="button" aria-expanded="false" aria-controls="sim" hidden>Simulator</button>
+  <img class="maker" src="img/labvolt.png" alt="Lab-Volt" title="Arm: Lab-Volt Servo Robot System, Model 5250">
+  <button id="stop" class="stop" type="button" title="Interrupt any arm motion immediately"><span>STOP</span></button>
+  <nav class="rail-wrap" aria-label="Bring-up steps">
+    <ol id="checklist" class="rail" aria-label="Needed before following can start"></ol>
+  </nav>
+</header>
+
+<div id="estop-banner" class="banner" role="alert" hidden>
+  <strong>E-STOP LATCHED.</strong>
+  The RACU is ignoring commands. Release the button; if it stays latched, power-cycle the RACU and hard home.
+  <button id="release-estop" type="button">Release e-stop</button>
+</div>
+
+<div id="confirm" class="confirm" role="group" aria-labelledby="confirm-text" hidden>
+  <p id="confirm-text" aria-live="assertive"></p>
+  <span id="confirm-timer" class="sub"></span>
+  <button id="confirm-no" type="button">Cancel</button>
+  <button id="confirm-yes" type="button" class="primary"></button>
+</div>
+
+<main>
+  <div class="col controls">
+    <section id="stage" class="stage" data-mood="off" aria-labelledby="stage-caption">
+      <div class="poses" aria-hidden="true">
+        <img data-pose="upright-closed" src="img/arm-upright-closed.webp" alt="" data-on="true">
+        <img data-pose="high-open" src="img/arm-high-open.webp" alt="">
+        <img data-pose="high-closed" src="img/arm-high-closed.webp" alt="">
+        <img data-pose="forward-open" src="img/arm-forward-open.webp" alt="">
+        <img data-pose="forward-closed" src="img/arm-forward-closed.webp" alt="">
+        <img class="motion" src="img/arm-motion.webp" alt="">
+      </div>
+      <span class="scan"></span>
+      <dl class="readout">
+        <div><dt>Mode</dt><dd id="stage-caption">Not connected</dd></div>
+        <div><dt>Gripper</dt><dd><span id="stage-grip">–</span> % open</dd></div>
+        <div><dt>Tool x · y · z</dt><dd id="stage-tool">–</dd></div>
+        <div><dt>Speed</dt><dd><span id="stage-speed">–</span> %</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-arm">
+      <h2 id="h-arm">Arm <span class="sub">hand-held terminal functions</span></h2>
+      <div class="row">
+        <button id="hard-home" type="button">Hard home</button>
+        <button id="torque" type="button">Torque motors</button>
+        <button id="free" type="button">Free motors</button>
+      </div>
+      <p class="help">Hard home: every joint to its limit switch, once per session.</p>
+      <p id="home-progress" class="progress" role="status" aria-live="polite" hidden></p>
+      <div class="row">
+        <span class="label" id="l-grip">Gripper</span>
+        <button id="grip-open" type="button" aria-describedby="l-grip">Open</button>
+        <button id="grip-close" type="button" aria-describedby="l-grip">Close</button>
+      </div>
+      <div class="row">
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="1" max="100" value="50">
+        <output id="speed-out" for="speed">50 %</output>
+      </div>
+      <p id="arm-hint" class="hint"></p>
+    </section>
+
+    <section aria-labelledby="h-cams">
+      <h2 id="h-cams">Cameras</h2>
+      <fieldset class="seg">
+        <legend class="vh">Mode</legend>
+        <label><input type="radio" name="mode" value="single"><span>Single</span></label>
+        <label><input type="radio" name="mode" value="dual"><span>Dual</span></label>
+      </fieldset>
+      <p class="help">Single: front camera only, depth estimated. Dual: both, depth measured.</p>
+      <div class="row">
+        <button id="cam-front" type="button">Front: turn on</button>
+        <button id="cam-overhead" type="button">Overhead: turn on</button>
+      </div>
+      <button id="calibrate" type="button">Calibrate</button>
+      <p class="help">Finds each lens's parameters and pixel-to-mm scale.</p>
+      <p id="cal-progress" class="progress" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section aria-labelledby="h-follow">
+      <h2 id="h-follow">Following <span class="sub">the arm tracks the operator's hand</span></h2>
+      <div class="row">
+        <button id="follow-start" type="button" class="primary" aria-describedby="checklist">Start following</button>
+        <button id="follow-stop" type="button">Stop following</button>
+      </div>
+      <p id="follow-status" class="hint" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <div class="col views">
+    <section class="stats" aria-label="Live statistics">
+      <dl>
+        <div><dt>Latency</dt><dd><span id="st-latency">–</span><small>ms</small></dd></div>
+        <div title="Spread of the hand target while the hand is held still"><dt>Jitter<span class="vh">: spread of the hand target while the hand is held still</span></dt><dd><span id="st-jitter">–</span><small>mm</small></dd></div>
+        <div><dt>Hand x</dt><dd><span id="st-x">–</span><small>mm</small></dd></div>
+        <div><dt><span class="vh">Hand </span>y</dt><dd><span id="st-y">–</span><small>mm</small></dd></div>
+        <div><dt><span class="vh">Hand </span>z</dt><dd><span id="st-z">–</span><small>mm</small></dd></div>
+        <div><dt>Detection</dt><dd class="det"><span id="st-conf">–</span> <span id="st-track" class="track" role="status" aria-live="polite" data-ok="false">no data</span></dd></div>
+      </dl>
+    </section>
+
+    <div class="cams">
+      <figure id="fig-front">
+        <figcaption>Front camera <span id="cs-front" class="sub">off</span></figcaption>
+        <canvas id="cv-front" width="640" height="360" role="img" aria-label="Front camera picture (placeholder)"></canvas>
+      </figure>
+      <figure id="fig-overhead">
+        <figcaption>Overhead camera <span id="cs-overhead" class="sub">off</span></figcaption>
+        <canvas id="cv-overhead" width="640" height="360" role="img" aria-label="Overhead camera picture (placeholder)"></canvas>
+      </figure>
+      <p id="single-note" class="help" hidden>Single-camera mode: the overhead camera is not used and depth (x) is estimated from the front camera alone.</p>
+    </div>
+
+    <div class="scenes">
+      <section aria-labelledby="h-armview">
+        <h2 id="h-armview">Arm pose <span id="arm-caption" class="sub"></span></h2>
+        <div id="arm-view" class="scene" role="img" aria-label="3D model of the arm's pose. The same angles are in the joint table."></div>
+        <p class="help">Solid: reported. Blue wireframe: commanded. Drag to orbit, wheel to zoom. Grid squares are 100 mm.</p>
+      </section>
+      <section aria-labelledby="h-space">
+        <h2 id="h-space">Hand space <span id="space-caption" class="sub"></span></h2>
+        <div id="space-view" class="scene" role="img" aria-label="3D view of the hand target, its trail, the workspace box and the cameras."></div>
+        <p class="help">Blue dot and trail: hand target, last 2 s. Box: workspace. Axes from the arm base: x, y, z.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="col side">
+    <section aria-labelledby="h-joints">
+      <h2 id="h-joints">Joint angles <span class="sub">degrees</span></h2>
+      <table>
+        <thead><tr><th scope="col">Joint</th><th scope="col">Commanded</th><th scope="col">Reported</th></tr></thead>
+        <tbody id="joints"></tbody>
+      </table>
+      <p id="pose-note" class="hint"></p>
+    </section>
+
+    <section aria-labelledby="h-tests">
+      <h2 id="h-tests">Test results <span class="sub">from the lab experiments, not live</span></h2>
+      <dl class="tests">
+        <div title="Mean distance between where the tool tip should be and where it is"><dt>Accuracy (mm)<span class="vh">: mean distance between where the tool tip should be and where it is</span></dt><dd>–</dd></div>
+        <div title="Spread of the tool tip when sent to the same point many times"><dt>Repeatability (mm)<span class="vh">: spread of the tool tip when sent to the same point many times</span></dt><dd>–</dd></div>
+        <div title="How far in time the arm's motion trails the hand's motion"><dt>Following lag (ms)<span class="vh">: how far in time the arm's motion trails the hand's motion</span></dt><dd>–</dd></div>
+        <div title="F1 score of gripper open/close detection against labelled video"><dt>Gripper F1<span class="vh">: score of gripper open and close detection against labelled video</span></dt><dd>–</dd></div>
+      </dl>
+      <p class="help">None run yet. Filled in from experiments E2, E5 and E6 in the report.</p>
+    </section>
+
+    <section class="logbox" aria-labelledby="h-log">
+      <h2 id="h-log">Log</h2>
+      <div role="log" aria-label="Event log, newest first" class="logwrap"><ol id="log"></ol></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>&copy; 2026 Alaa Alsabei. All rights reserved.</span>
+  <span>Graduation project, Department of Computer Engineering, University of Tripoli</span>
+  <span class="tm">Lab-Volt is a trademark of its owner. Independent student project, not affiliated with Lab-Volt.</span>
+</footer>
+
+<aside id="sim" class="sim" aria-labelledby="h-sim" hidden>
+  <h2 id="h-sim">Simulator</h2>
+  <p class="help">Mock only. These stand in for things a person does to the real hardware. They are not features of the real system.</p>
+  <button id="sim-estop" type="button">Press the e-stop button</button>
+  <button id="sim-unpress" type="button">Release the e-stop button (physical)</button>
+  <label><input id="sim-sticky" type="checkbox"> Latch stays after release (needs a power-cycle)</label>
+  <button id="sim-power" type="button">Power-cycle the RACU</button>
+  <label><input id="sim-lost" type="checkbox"> Force tracking lost</label>
+</aside>
+
+</body>
+</html>

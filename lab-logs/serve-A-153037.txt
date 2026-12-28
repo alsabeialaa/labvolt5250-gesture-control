@@ -1,0 +1,67 @@
+Web app: http://localhost:8765  (Python backend on COM6; Ctrl+C to stop)
+127.0.0.1 - - [30/Nov/2026 15:30:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:30:42] "GET /assets/index-BEjsxxnn.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:30:42] "GET /assets/index-BsirGTU8.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:30:42] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:30:42] "GET /assets/watson-arm-still-DksAPNTj.svg HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:30:42] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52998)
+Traceback (most recent call last):
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 137, in do_POST
+    backend.handle(cmd, args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 149, in handle
+    method(*args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 248, in cmd_cameraOn
+    self.cams[name] = self.vision.open(name)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 769, in open
+    return HandCamera(self.indices[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\hand_tracking.py", line 85, in __init__
+    self._hands = mp.solutions.hands.Hands(max_num_hands=1, min_detection_confidence=0.7,
+                  ^^^^^^^^^^^^
+AttributeError: module 'mediapipe' has no attribute 'solutions'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63361)
+Traceback (most recent call last):
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\you\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\serve.py", line 137, in do_POST
+    backend.handle(cmd, args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 149, in handle
+    method(*args)
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 248, in cmd_cameraOn
+    self.cams[name] = self.vision.open(name)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\webapp\backend.py", line 769, in open
+    return HandCamera(self.indices[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\you\Desktop\ProjectFolder9-11-2026\hand_tracking.py", line 85, in __init__
+    self._hands = mp.solutions.hands.Hands(max_num_hands=1, min_detection_confidence=0.7,
+                  ^^^^^^^^^^^^
+AttributeError: module 'mediapipe' has no attribute 'solutions'
+----------------------------------------

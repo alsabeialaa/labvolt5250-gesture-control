@@ -1,0 +1,26 @@
+Web app: http://localhost:8765  (Python backend on COM6; Ctrl+C to stop)
+127.0.0.1 - - [30/Nov/2026 17:14:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:14:09] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:14:09] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:14:09] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:14:09] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:14:09] "GET /favicon.svg HTTP/1.1" 200 -
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796051721.553991   24976 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796051721.666624   25156 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796051725.105886    7100 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796051725.171117   31208 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+127.0.0.1 - - [30/Nov/2026 17:15:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:15:34] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:15:34] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:15:34] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:15:34] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:15:34] "GET /favicon.svg HTTP/1.1" 200 -
+W0000 00:00:1796051736.855534   36520 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+127.0.0.1 - - [30/Nov/2026 17:27:38] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:39] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:39] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:39] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:39] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:39] "GET /favicon.svg HTTP/1.1" 200 -

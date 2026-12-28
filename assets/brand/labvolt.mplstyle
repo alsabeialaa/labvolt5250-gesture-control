@@ -1,0 +1,28 @@
+# Project plot style. Colours sampled from the arm illustration; see docs/brand.md.
+# Usage: plt.style.use('assets/brand/labvolt.mplstyle')
+axes.prop_cycle    : cycler('color', ['0252B4', '0C0306', 'B8B8B8', '2A251F'])
+axes.edgecolor     : 0C0306
+axes.labelcolor    : 0C0306
+axes.linewidth     : 0.8
+axes.spines.top    : False
+axes.spines.right  : False
+axes.grid          : True
+axes.titlesize     : 11
+axes.titleweight   : bold
+axes.titlelocation : left
+grid.color         : D0D0D0
+grid.linewidth     : 0.6
+figure.facecolor   : F8F8F8
+axes.facecolor     : F8F8F8
+savefig.facecolor  : F8F8F8
+text.color         : 0C0306
+xtick.color        : 0C0306
+ytick.color        : 0C0306
+font.family        : sans-serif
+font.sans-serif    : Segoe UI, DejaVu Sans
+font.size          : 10
+lines.linewidth    : 1.6
+legend.frameon     : False
+savefig.dpi        : 200
+savefig.bbox       : tight
+# Thresholds and joint limits: ax.axhline(v, color='#F8AD2B', ls='--')

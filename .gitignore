@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+docs/knowledge-base/diagrams/*.browser-check.json
+docs/knowledge-base/diagrams/*.delivery.json
+docs/knowledge-base/diagrams/*.finalize*.json
+build/
+*.egg-info/
+papers/
+calibration/
+thesis/*.aux
+thesis/*.log
+thesis/*.toc
+thesis/*.lof
+thesis/*.lot
+thesis/*.bbl
+thesis/*.blg
+thesis/*.out
+
+# Arm reference photos: some are third-party product or listing pictures; kept locally, not published
+assets/photos/
+
+# following sessions recorded by the web app (personal motion data; reports are made from them)
+webapp/sessions/

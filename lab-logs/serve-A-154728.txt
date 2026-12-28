@@ -1,0 +1,34 @@
+Web app: http://localhost:8765  (Python backend on COM6; Ctrl+C to stop)
+127.0.0.1 - - [30/Nov/2026 15:47:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:47:44] "GET /assets/index-BEjsxxnn.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:47:44] "GET /assets/index-BsirGTU8.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:47:44] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:47:44] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 15:47:44] "GET /favicon.svg HTTP/1.1" 200 -
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796046698.903794   13832 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796046699.244244   13832 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796046708.460741   13832 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1796046712.361409   22696 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796046712.428839   35384 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+127.0.0.1 - - [30/Nov/2026 16:04:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:04:45] "GET /assets/index-BEjsxxnn.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:04:45] "GET /assets/index-BsirGTU8.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:04:45] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:04:45] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:25:00] "GET /assets/watson-arm-still-DksAPNTj.svg HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:26:06] "GET /assets/Replay-DfIT_N-m.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:26:06] "GET /assets/watson-C5ZsQL3-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:14] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:14] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:14] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:14] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:14] "GET /favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:47] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:47] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:47] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:47] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:48] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:35:48] "GET /favicon.svg HTTP/1.1" 200 -

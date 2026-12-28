@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Threads, queue and serial: start-up, per frame, shutdown",
+    "output": "docs/knowledge-base/diagrams/thread-queue-sequence.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "participants": [
+    {
+      "id": "main",
+      "type": "frontend",
+      "label": "Main thread",
+      "sublabel": "camera loop"
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "data_queue",
+      "sublabel": "maxsize=1"
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "robot_worker",
+      "sublabel": "daemon thread"
+    },
+    {
+      "id": "driver",
+      "type": "backend",
+      "label": "RobotArm",
+      "sublabel": "pyserial"
+    },
+    {
+      "id": "racu",
+      "type": "external",
+      "label": "RACU",
+      "sublabel": "COM5, 9600 baud"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 350,
+      "label": "Start-up"
+    },
+    {
+      "from": 360,
+      "to": 610,
+      "label": "Every frame"
+    },
+    {
+      "from": 620,
+      "to": 790,
+      "label": "Shutdown"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m-connect",
+      "from": "main",
+      "to": "driver",
+      "y": 172,
+      "label": "connect, release e-stop",
+      "variant": "default"
+    },
+    {
+      "id": "m-hardhome",
+      "from": "driver",
+      "to": "racu",
+      "y": 200,
+      "label": "hardhome",
+      "variant": "emphasis",
+      "note": "reads until >END with no timeout exit"
+    },
+    {
+      "id": "m-end",
+      "from": "racu",
+      "to": "driver",
+      "y": 255,
+      "label": "positions ... END",
+      "variant": "return"
+    },
+    {
+      "id": "m-sweep",
+      "from": "driver",
+      "to": "racu",
+      "y": 283,
+      "label": "torque, base +150, -150, 0",
+      "variant": "default",
+      "note": "blind sleeps of 4, 6 and 4 s"
+    },
+    {
+      "id": "m-start",
+      "from": "main",
+      "to": "worker",
+      "y": 338,
+      "label": "start thread",
+      "variant": "dashed"
+    },
+    {
+      "id": "m-put",
+      "from": "main",
+      "to": "queue",
+      "y": 372,
+      "label": "drop old, put newest",
+      "variant": "emphasis",
+      "note": "only when a hand is seen and calibrated"
+    },
+    {
+      "id": "m-get",
+      "from": "worker",
+      "to": "queue",
+      "y": 427,
+      "label": "get(timeout=1)",
+      "variant": "default"
+    },
+    {
+      "id": "m-item",
+      "from": "queue",
+      "to": "worker",
+      "y": 455,
+      "label": "(dx, dy, zf, claw)",
+      "variant": "return",
+      "note": "worker runs px to mm and IK"
+    },
+    {
+      "id": "m-move",
+      "from": "worker",
+      "to": "driver",
+      "y": 510,
+      "label": "go_to_position_degrees",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m-run",
+      "from": "driver",
+      "to": "racu",
+      "y": 538,
+      "label": "run 50 0 ... 0 0 1",
+      "variant": "emphasis",
+      "note": "next run can arrive while busy: BSY or crash"
+    },
+    {
+      "id": "m-reply",
+      "from": "racu",
+      "to": "driver",
+      "y": 593,
+      "label": "reply or 2 s timeout",
+      "variant": "return"
+    },
+    {
+      "id": "m-stop",
+      "from": "main",
+      "to": "queue",
+      "y": 632,
+      "label": "put SHUTDOWN",
+      "variant": "default",
+      "note": "blocks forever if the queue is full"
+    },
+    {
+      "id": "m-disc",
+      "from": "main",
+      "to": "driver",
+      "y": 687,
+      "label": "disconnect",
+      "variant": "default",
+      "note": "no lock; can overlap a worker run"
+    },
+    {
+      "id": "m-shutdown",
+      "from": "driver",
+      "to": "racu",
+      "y": 742,
+      "label": "shutdown",
+      "variant": "default"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "racu",
+      "from": 196,
+      "to": 260,
+      "type": "external"
+    },
+    {
+      "participant": "worker",
+      "from": 423,
+      "to": 600,
+      "type": "backend"
+    },
+    {
+      "participant": "racu",
+      "from": 534,
+      "to": 598,
+      "type": "external"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Latest-only hand-off",
+      "items": [
+        "A size-1 queue with drop-old-put-new means the arm never works through a backlog"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Risks shown here",
+      "items": [
+        "BSY rule from OSRI: commands sent while the RACU executes can crash it",
+        "Shutdown can hang on put, and two threads write to the port"
+      ]
+    }
+  ]
+}

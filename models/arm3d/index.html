@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watson 3D</title>
+<!-- The Watson arm in 3D, built from the side-view drawing's own parts (tools/build_arm3d.py). Each part is a
+     solid of its real thickness with the drawing on its faces; the joints turn at the drawing's pivots.
+     Serve the repository folder (python -m http.server) and open /models/arm3d/. Not part of the web app. -->
+<script type="importmap">{ "imports": { "three": "../../webapp/vendor/three.module.js" } }</script>
+<style>
+  :root { --bg: #0b0b0d; --panel: rgba(255,255,255,.05); --line: rgba(255,255,255,.12); --text: #f2f2f2; --muted: #a3a3a8; --accent: #4D8FE6; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f3f3f1; --panel: rgba(255,255,255,.7); --line: rgba(0,0,0,.1); --text: #161616; --muted: #5d5d62; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  canvas { display: block; }
+  #view { position: fixed; inset: 0; }
+  #panel { position: fixed; top: 16px; left: 16px; width: min(300px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line);
+           border-radius: 14px; background: var(--panel); backdrop-filter: blur(14px); }
+  h1 { margin: 0 0 2px; font-size: 20px; font-weight: 600; }
+  p { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+  label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin: 10px 0 0; font-size: 12px; }
+  label output { color: var(--muted); font-variant-numeric: tabular-nums; }
+  input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  button { flex: 1; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #2563c4; border-color: #2563c4; color: #fff; } /* darker than --accent so white text passes 4.5:1 */
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #status { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="status">Building the arm…</div>
+<div id="panel">
+  <h1>Watson</h1>
+  <p>Drag to turn the view, scroll to zoom. Sizes in mm from the drawing, scaled so the upper arm is 360.4 mm (OSRI).</p>
+  <div id="sliders"></div>
+  <div class="row">
+    <button id="move" aria-pressed="true">Moving</button>
+    <button id="drawing">Drawing pose</button>
+    <button id="landing">Landing pose</button>
+  </div>
+</div>
+<script type="module">
+import { createWatson, JOINTS, POSES, demoPose } from './watson.js';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let auto = !reduced;
+const inputs = {}, outputs = {};
+const view = await createWatson(document.getElementById('view'), {
+  onFrame(t, pose) {
+    if (auto) Object.assign(pose, demoPose(t));
+    for (const { key } of JOINTS) {
+      inputs[key].value = pose[key];
+      outputs[key].textContent = key === 'grip' ? `${Math.round(pose[key])} %` : `${Math.round(pose[key])}°`;
+    }
+  },
+});
+document.getElementById('status').remove();
+
+const sliders = document.getElementById('sliders');
+for (const { key, label, min, max } of JOINTS) {
+  const row = document.createElement('label');
+  row.innerHTML = `<span>${label}</span><output></output><input type="range" min="${min}" max="${max}" step="1">`;
+  inputs[key] = row.querySelector('input');
+  outputs[key] = row.querySelector('output');
+  inputs[key].addEventListener('input', () => { view.pose[key] = +inputs[key].value; moving(false); });
+  sliders.append(row);
+}
+
+const moveButton = document.getElementById('move');
+function moving(on) { auto = on; moveButton.setAttribute('aria-pressed', String(on)); moveButton.textContent = on ? 'Moving' : 'Move'; }
+moving(auto);
+moveButton.onclick = () => moving(!auto);
+for (const name of ['drawing', 'landing']) document.getElementById(name).onclick = () => { moving(false); Object.assign(view.pose, POSES[name]); };
+</script>
+</body>
+</html>

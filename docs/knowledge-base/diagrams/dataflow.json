@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Frame to motor command data flow",
+    "output": "docs/knowledge-base/diagrams/dataflow.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "stages": [
+    {
+      "label": "Sense"
+    },
+    {
+      "label": "Perceive"
+    },
+    {
+      "label": "Features"
+    },
+    {
+      "label": "Map + solve"
+    },
+    {
+      "label": "Actuate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "camera",
+      "type": "frontend",
+      "label": "Camera frame",
+      "sublabel": "mirrored, BGR",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "landmarks",
+      "type": "backend",
+      "label": "MediaPipe Hands",
+      "sublabel": "lm 0, 4, 8, 9 in px",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "home",
+      "type": "backend",
+      "label": "Home snapshot",
+      "sublabel": "set by key c",
+      "stage": 1,
+      "row": 2
+    },
+    {
+      "id": "features",
+      "type": "backend",
+      "label": "Hand features",
+      "sublabel": "dx, dy, z_factor, claw",
+      "stage": 2,
+      "row": 1,
+      "tag": "via queue"
+    },
+    {
+      "id": "target",
+      "type": "backend",
+      "label": "px to mm + IK",
+      "sublabel": "base, shoulder, elbow deg",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "gripper",
+      "type": "backend",
+      "label": "Gripper rule",
+      "sublabel": "claw > 50 px",
+      "stage": 3,
+      "row": 2
+    },
+    {
+      "id": "command",
+      "type": "backend",
+      "label": "run command",
+      "sublabel": "deg to RACU ints, serial",
+      "stage": 4,
+      "row": 1
+    }
+  ],
+  "flows": [
+    {
+      "id": "f-frame",
+      "from": "camera",
+      "to": "landmarks",
+      "label": "RGB frame",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f-calib",
+      "from": "camera",
+      "to": "home",
+      "label": "wrist + size"
+    },
+    {
+      "id": "f-points",
+      "from": "landmarks",
+      "to": "features",
+      "label": "keypoints px",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f-home",
+      "from": "home",
+      "to": "features",
+      "label": "home reference"
+    },
+    {
+      "id": "f-motion",
+      "from": "features",
+      "to": "target",
+      "label": "dx, dy, z_factor",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f-claw",
+      "from": "features",
+      "to": "gripper",
+      "label": "claw px"
+    },
+    {
+      "id": "f-angles",
+      "from": "target",
+      "to": "command",
+      "label": "joint degrees",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f-grip",
+      "from": "gripper",
+      "to": "command",
+      "label": "open 1 / 0"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Units at each stage",
+      "items": [
+        "px until features; mm after translate_pixels_to_mm; degrees after IK; RACU integer counts on the wire"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Depth is inferred",
+      "items": [
+        "z_factor = home hand size / current hand size, so x = 350 mm times z_factor",
+        "Hand tilt changes it without any real depth change"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Unchecked",
+      "items": [
+        "Wrist and gripper-rotate are fixed at 0",
+        "No smoothing and no joint-limit clamp before the command"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+20261130-165718 hold: 112 s of hand motion on COM5
+  -> 20261205-152326
+20261130-165718 search: 112 s of hand motion on COM5
+  -> 20261205-152602
+20261130-165718 sqp: 112 s of hand motion on COM5
+C:\Users\you\anaconda3\envs\hand_gesture_env\lib\site-packages\scipy\optimize\_slsqp_py.py:435: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+  fx = wrapped_fun(x)
+  -> 20261205-152839
+20261130-172548 hold: 63 s of hand motion on COM5
+  -> 20261205-153115
+20261130-172548 search: 63 s of hand motion on COM5
+  -> 20261205-153300
+20261130-172548 sqp: 63 s of hand motion on COM5
+  -> 20261205-153448
+20261130-170004 hold: 131 s of hand motion on COM5
+  -> 20261205-153636
+20261130-170004 search: 131 s of hand motion on COM5
+  -> 20261205-153932
+20261130-170004 sqp: 131 s of hand motion on COM5
+  -> 20261205-154229

@@ -1,0 +1,6 @@
+# Versions verified working together on Python 3.11.9 (2026-11-15).
+pyserial==3.5
+numpy==1.26.4                      # mediapipe 0.10.21 needs numpy < 2
+mediapipe==0.10.21                 # last line checked to still provide mp.solutions, used by vision_tracker.py
+opencv-contrib-python==4.11.0.86   # contrib build has the aruco/ChArUco functions; do NOT also install opencv-python (both provide cv2)
+scipy==1.17.1                      # only for method C (--ik sqp) and tools/compare_ik.py

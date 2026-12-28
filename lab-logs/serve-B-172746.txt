@@ -1,0 +1,20 @@
+Web app: http://localhost:8765  (Python backend on COM6; Ctrl+C to stop)
+127.0.0.1 - - [30/Nov/2026 17:27:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:50] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:50] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:50] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:50] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:27:50] "GET /favicon.svg HTTP/1.1" 200 -
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796052556.338326   32988 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796052556.390959   13284 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796052559.331967   31352 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796052559.398795   36568 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+127.0.0.1 - - [30/Nov/2026 17:29:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:29:30] "GET /assets/index-Cs9M_c6c.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:29:30] "GET /assets/index-CZ_trRpf.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:29:30] "GET /assets/rolldown-runtime-WkwZ5CU-.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:29:30] "GET /assets/Outfit-Variable-latin-Bc-8i84L.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:29:30] "GET /favicon.svg HTTP/1.1" 200 -
+W0000 00:00:1796052577.793323   36360 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.

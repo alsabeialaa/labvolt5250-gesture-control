@@ -1,0 +1,15 @@
+t_s,raw,base_counts,shoulder_counts,elbow_counts,wrist_counts,gripper_rotate_counts,gripper_counts,base_deg,shoulder_deg,elbow_deg,wrist_deg,gripper_rotate_deg,gripper_deg
+0.3,>BUSY
+2.4,>BUSY
+4.6,>BUSY
+6.7,>BUSY
+8.8,>BUSY
+11.0,>BUSY
+13.1,>BUSY
+15.2,>BUSY
+17.3,>BUSY
+19.5,>BUSY
+21.6,>BUSY
+23.7,>BUSY
+25.8,>BUSY
+28.0,>BUSY

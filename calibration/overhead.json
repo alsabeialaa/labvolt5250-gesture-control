@@ -1,0 +1,32 @@
+{
+  "camera": "overhead",
+  "device": "Logitech USB 046D:081D",
+  "opencv_index": 0,
+  "calibrated": "2026-11-22T20:50",
+  "views": 20,
+  "board": "7 x 5 ChArUco, DICT_5X5_100 (vision3d.BOARD)",
+  "picture_size_px": [
+    640,
+    480
+  ],
+  "focal_length_px": {
+    "fx": 829.53,
+    "fy": 826.59
+  },
+  "principal_point_px": {
+    "cx": 293.28,
+    "cy": 246.93
+  },
+  "field_of_view_deg": {
+    "horizontal": 42.2,
+    "vertical": 32.4
+  },
+  "distortion": {
+    "k1": -0.01234,
+    "k2": -0.13811,
+    "p1": -0.0036,
+    "p2": 0.0013,
+    "k3": 0.39367
+  },
+  "reprojection_error_px": 0.238
+}
